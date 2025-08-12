@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "main": "images/conspectus/hero/main-hero.jpg",
+    "mobile": "images/conspectus/hero/hero-mobile.jpg"
+  },
+  "speakers": {
+    "jane-smith": "images/conspectus/speakers/jane-smith.jpg",
+    "john-doe": "images/conspectus/speakers/john-doe.jpg",
+    "sarah-johnson": "images/conspectus/speakers/sarah-johnson.jpg",
+    "michael-brown": "images/conspectus/speakers/michael-brown.jpg"
+  },
+  "gallery": {
+    "venue-1": "images/conspectus/gallery/venue-1.jpg",
+    "venue-2": "images/conspectus/gallery/venue-2.jpg",
+    "venue-3": "images/conspectus/gallery/venue-3.jpg",
+    "event-1": "images/conspectus/gallery/event-1.jpg",
+    "event-2": "images/conspectus/gallery/event-2.jpg",
+    "event-3": "images/conspectus/gallery/event-3.jpg"
+  },
+  "icons": {
+    "logo": "images/conspectus/icons/logo.svg",
+    "favicon": "images/conspectus/icons/favicon.ico"
+  }
+}

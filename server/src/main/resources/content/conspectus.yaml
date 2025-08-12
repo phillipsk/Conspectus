@@ -1,0 +1,88 @@
+app:
+  name: "Conspectus"
+  conference:
+    title: "Region 1 2025"
+    dates:
+      start: "2025-11-14"
+      end: "2025-11-15"
+    city: "Stamford"
+    state: "CT"
+    venue:
+      name: "Harborview Convention Hotel (placeholder)"
+      address: "123 Harborview Way, Stamford, CT"
+      nightlyRate: "$179/night + tax"
+      bookingDeadline: "2025-10-20"
+      mapUrl: "https://maps.example/..."
+      parking: "Self-parking available, $18/day"
+      travelNotes: "Metro-North to Stamford, 10-min rideshare."
+  navigation:
+    - { label: "Home", route: "#/home" }
+    - { label: "Register", route: "#/register" }
+    - { label: "Schedule", route: "#/schedule" }
+    - { label: "Speakers", route: "#/speakers" }
+    - { label: "Venue & Travel", route: "#/venue" }
+    - { label: "Wi‑Fi", route: "#/wifi" }
+    - { label: "Groups", route: "#/groups" }
+    - { label: "My Ticket", route: "#/ticket" }
+    - { label: "Feedback", route: "#/feedback" }
+
+register:
+  sections:
+    - { id: "attendee", title: "Attendee Information" }
+    - { id: "ticket", title: "Select Ticket" }
+    - { id: "addons", title: "Add-ons" }
+    - { id: "survey", title: "A few questions" }
+    - { id: "review", title: "Review & Pay" }
+  fields:
+    required:
+      - { key: firstName, label: "First name" }
+      - { key: lastName, label: "Last name" }
+      - { key: email, label: "Email" }
+      - { key: phone, label: "Phone" }
+      - { key: ticketType, label: "Ticket Type", options: ["General", "Student", "Volunteer"] }
+    optional:
+      - { key: organization, label: "Organization" }
+      - { key: role, label: "Role/Title" }
+      - { key: dietary, label: "Dietary restrictions" }
+      - { key: accessibility, label: "Accessibility needs" }
+      - { key: tshirtSize, label: "T-shirt size", options: ["XS","S","M","L","XL","2XL"] }
+      - { key: notes, label: "Notes" }
+    survey:
+      hearAbout:
+        label: "How did you hear about this event?"
+        options: ["Friend/Colleague","Social Media","Web Search","Church/Organization","Other"]
+  consents:
+    - { key: agreeTerms, label: "I agree to the terms and code of conduct." }
+    - { key: marketingOptIn, label: "Send me updates about future events." }
+    - { key: photoConsent, label: "I consent to photos/video at the event." }
+
+schedule:
+  days:
+    - date: "2025-11-14"
+      label: "Friday"
+      sessions:
+        - { id: "fri-reg", title: "Onsite Registration", start: "15:00", end: "18:00", location: "Lobby" }
+        - { id: "fri-aw", title: "Afternoon Worship", start: "16:30", end: "17:30", location: "Main Hall" }
+        - { id: "fri-bo-a", title: "Breakout A", start: "17:45", end: "18:30", location: "Room A" }
+        - { id: "fri-bo-b", title: "Breakout B", start: "17:45", end: "18:30", location: "Room B" }
+        - { id: "fri-ew", title: "Evening Main Worship", start: "19:00", end: "20:45", location: "Main Hall" }
+    - date: "2025-11-15"
+      label: "Saturday"
+      sessions:
+        - { id: "sat-pl", title: "Morning Plenary", start: "09:00", end: "10:15", location: "Main Hall" }
+        - { id: "sat-aux", title: "Auxiliary Meetings", start: "10:30", end: "12:00", location: "Rooms A–D" }
+        - { id: "sat-lunch", title: "Lunch", start: "12:00", end: "13:30", location: "Ballroom" }
+        - { id: "sat-aw", title: "Afternoon Worship", start: "14:00", end: "15:00", location: "Main Hall" }
+        - { id: "sat-ew", title: "Evening Main Worship", start: "18:30", end: "20:30", location: "Main Hall" }
+
+speakers:
+  - { id: "spk-lee", name: "Jordan Lee", title: "Keynote Speaker", photo: "images/conspectus/speakers/s1.jpg", sessions: ["fri-ew","sat-pl"] }
+  - { id: "spk-river", name: "Ava Rivera", title: "Worship Leader", photo: "images/conspectus/speakers/s2.jpg", sessions: ["fri-aw","sat-aw"] }
+
+groups:
+  - { id: "youth", name: "Youth", description: "Youth auxiliary activities." }
+  - { id: "music", name: "Music", description: "Choir & band workshops." }
+  - { id: "outreach", name: "Outreach", description: "Community service planning." }
+  - { id: "women", name: "Women", description: "Women fellowship." }
+  - { id: "men", name: "Men", description: "Men fellowship." }
+  - { id: "ministry", name: "Ministers", description: "Pastoral roundtable." }

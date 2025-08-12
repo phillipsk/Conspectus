@@ -1,0 +1,22 @@
+ktor:
+  deployment:
+    port: 9090
+    developmentMode: true
+  application:
+    modules:
+      - email.kevinphillips.conspectus.ApplicationKt.module
+
+stripe:
+  secretKey: ${STRIPE_SECRET_KEY:sk_test_placeholder}
+  priceIds:
+    general: ${STRIPE_PRICE_GENERAL:price_general_placeholder}
+    student: ${STRIPE_PRICE_STUDENT:price_student_placeholder}
+    volunteer: ${STRIPE_PRICE_VOLUNTEER:price_volunteer_placeholder}
+    vip: ${STRIPE_PRICE_VIP:price_vip_placeholder}
+  webhookSecret: ${STRIPE_WEBHOOK_SECRET:whsec_placeholder}
+  successUrl: ${SUCCESS_URL:http://localhost:8080/#/ticket}
+  cancelUrl: ${CANCEL_URL:http://localhost:8080/#/register}
+
+database:
+  url: ${DATABASE_URL:jdbc:sqlite:conspectus.db}
+  driver: ${DATABASE_DRIVER:org.sqlite.JDBC}
