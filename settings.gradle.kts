@@ -16,7 +16,7 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google {
             mavenContent {
@@ -26,6 +26,20 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        // Node.js distribution repository for Kotlin/JS
+        ivy {
+            name = "Node dist"
+            url = uri("https://nodejs.org/dist/")
+            patternLayout {
+                artifact("[artifact]-[revision].[ext]")
+            }
+            content {
+                includeGroup("org.nodejs")
+            }
+            metadataSources {
+                artifact()
+            }
+        }
     }
 }
 

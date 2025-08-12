@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conspectus - Test Frontend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .session-card, .speaker-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        .session-card h3, .speaker-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .download-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background: #5a6fd8;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>🎯 Conspectus Conference</h1>
+    <p>Test Frontend - Backend API Integration</p>
+    <div id="backend-status" class="status">Checking backend status...</div>
+</div>
+
+<div class="section">
+    <h2>📅 Conference Sessions</h2>
+    <div id="sessions-container" class="loading">Loading sessions...</div>
+</div>
+
+<div class="section">
+    <h2>🎤 Speakers</h2>
+    <div id="speakers-container" class="loading">Loading speakers...</div>
+</div>
+
+<div class="section">
+    <h2>🔧 API Test</h2>
+    <button onclick="testAllAPIs()" class="download-btn">Test All APIs</button>
+    <div id="api-test-results"></div>
+</div>
+
+<script>
+    const BACKEND_URL = 'http://localhost:9090';
+
+    // Check backend status
+    async function checkBackendStatus() {
+        try {
+            const response = await fetch(`${BACKEND_URL}/health`);
+            const status = await response.text();
+            document.getElementById('backend-status').innerHTML =
+                `<strong>✅ Backend Status:</strong> ${status}`;
+            document.getElementById('backend-status').className = 'status success';
+        } catch (error) {
+            document.getElementById('backend-status').innerHTML =
+                `<strong>❌ Backend Error:</strong> ${error.message}`;
+            document.getElementById('backend-status').className = 'status error';
+        }
+    }
+
+    // Load sessions
+    async function loadSessions() {
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/sessions`);
+            const sessions = await response.json();
+
+            const container = document.getElementById('sessions-container');
+            container.innerHTML = sessions.map(session => `
+                <div class="session-card">
+                    <h3>${session.title}</h3>
+                    <p><strong>Time:</strong> ${new Date(session.start).toLocaleString()} - ${new Date(session.end).toLocaleString()}</p>
+                    <p><strong>Location:</strong> ${session.location}</p>
+                    <p><strong>Description:</strong> ${session.description || 'No description available'}</p>
+                    <a href="${BACKEND_URL}/ics/${session.id}" class="download-btn" download>
+                        📅 Download Calendar Event
+                    </a>
+                </div>
+            `).join('');
+        } catch (error) {
+            document.getElementById('sessions-container').innerHTML =
+                `<div class="status error">Error loading sessions: ${error.message}</div>`;
+        }
+    }
+
+    // Load speakers
+    async function loadSpeakers() {
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/speakers`);
+            const speakers = await response.json();
+
+            const container = document.getElementById('speakers-container');
+            container.innerHTML = speakers.map(speaker => `
+                <div class="speaker-card">
+                    <h3>${speaker.name}</h3>
+                    <p><strong>Title:</strong> ${speaker.title}</p>
+                    <p><strong>Bio:</strong> ${speaker.bio}</p>
+                    ${speaker.photoUrl ? `<p><strong>Photo:</strong> ${speaker.photoUrl}</p>` : ''}
+                </div>
+            `).join('');
+        } catch (error) {
+            document.getElementById('speakers-container').innerHTML =
+                `<div class="status error">Error loading speakers: ${error.message}</div>`;
+        }
+    }
+
+    // Test all APIs
+    async function testAllAPIs() {
+        const results = document.getElementById('api-test-results');
+        results.innerHTML = '<div class="loading">Testing APIs...</div>';
+
+        const tests = [
+            { name: 'Health Check', url: '/health' },
+            { name: 'Sessions API', url: '/api/sessions' },
+            { name: 'Speakers API', url: '/api/speakers' },
+            { name: 'Groups API', url: '/api/groups' },
+            { name: 'ICS Generation', url: '/ics/fri-1' }
+        ];
+
+        let resultsHtml = '';
+
+        for (const test of tests) {
+            try {
+                const response = await fetch(`${BACKEND_URL}${test.url}`);
+                const status = response.status;
+                const success = status >= 200 && status < 300;
+
+                resultsHtml += `
+                    <div class="status ${success ? 'success' : 'error'}">
+                        <strong>${test.name}:</strong> ${success ? '✅ PASS' : '❌ FAIL'} (Status: ${status})
+                    </div>
+                `;
+            } catch (error) {
+                resultsHtml += `
+                    <div class="status error">
+                        <strong>${test.name}:</strong> ❌ ERROR - ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        results.innerHTML = resultsHtml;
+    }
+
+    // Initialize the page
+    window.onload = function() {
+        checkBackendStatus();
+        loadSessions();
+        loadSpeakers();
+    };
+</script>
+</body>
+</html>

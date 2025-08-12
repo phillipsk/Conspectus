@@ -10,10 +10,7 @@ application {
     mainClass.set("email.kevinphillips.conspectus.ApplicationKt")
     
     val isDevelopment: Boolean = project.ext.has("development")
-    applicationDefaultJvmArgs = listOf(
-        "-Dio.ktor.development=$isDevelopment",
-        "-Dconfig.resource=application.yaml"
-    )
+    applicationDefaultJvmArgs = listOf("-Dio.ktor.development=$isDevelopment")
 }
 
 dependencies {
