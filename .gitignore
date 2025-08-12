@@ -9,6 +9,11 @@ gradle-app.setting
 # Kotlin
 .kotlin/
 
+# Kotlin/JS specific
+.kotlin/
+kotlin-js-store/
+kotlin-js-store.json
+
 # IntelliJ IDEA
 .idea/
 *.iml
@@ -118,6 +123,11 @@ coverage/
 node_modules/
 jspm_packages/
 
+# Webpack and build artifacts
+webpack-stats.json
+*.hot-update.js
+*.hot-update.json
+
 # Optional npm cache directory
 .npm
 
@@ -213,3 +223,6 @@ ktor-application.conf
 application.conf
 application-dev.conf
 application-prod.conf
+
+# Compose for Web specific
+compose-web-cache/
